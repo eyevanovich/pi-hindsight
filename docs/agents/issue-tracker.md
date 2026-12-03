@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues, PRDs, roadmap slices, current work, blockers, and follow-ups for this repo live as GitHub issues for `luxus/pi-hindsight`. Use the `gh` CLI for all operations.
+Track issues, PRDs, roadmap slices, blockers, and follow-ups in [GitHub Issues for `eyevanovich/pi-hindsight`](https://github.com/eyevanovich/pi-hindsight/issues).
 
 GitHub Issues are the project task ledger. Do not use harness-private TODOs, chat-only plans, local scratch reports, or hidden task lists as the source of truth for project work. If work needs tracking, create or update an issue before continuing.
 
@@ -13,7 +13,7 @@ GitHub Issues are the project task ledger. Do not use harness-private TODOs, cha
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`.
 - **Close**: `gh issue close <number> --comment "..."`.
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside this clone.
+Add `--repo eyevanovich/pi-hindsight` to the `gh` commands above so they target the fork, not the archived upstream.
 
 ## Progress conventions
 
@@ -25,7 +25,7 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue in `luxus/pi-hindsight`.
+Create a GitHub issue in `eyevanovich/pi-hindsight`.
 
 ## When a skill says "fetch the relevant ticket"
 

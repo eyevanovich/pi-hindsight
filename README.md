@@ -1,6 +1,3 @@
-> [!WARNING]
-> **This project is no longer maintained.** The repository is archived and read-only, and the npm package `@luxusai/pi-hindsight` is deprecated. Existing versions keep working, but they will not receive fixes or updates.
-
 <p align="center">
   <img
     src="docs/assets/logos/pi-hindsight-logo-dark.webp"
@@ -14,25 +11,19 @@
 
 Persistent memory for [Pi](https://github.com/earendil-works/pi) backed by [Hindsight](https://hindsight.vectorize.io/).
 
-**Documentation:** <https://luxus.github.io/pi-hindsight/>
+This repository continues [luxus's original Pi Hindsight project](https://github.com/luxus/pi-hindsight), which is now archived. Report bugs and request features in the [fork's issue tracker](https://github.com/eyevanovich/pi-hindsight/issues).
 
 Pi Hindsight recalls relevant project memory before model calls, retains structured session deltas after completed agent runs, and exposes explicit memory tools for direct retain/recall/reflect operations.
 
 ## Install
 
-Install the published npm package:
+Install the maintained fork from GitHub:
 
 ```bash
-pi install npm:@luxusai/pi-hindsight
+pi install https://github.com/eyevanovich/pi-hindsight
 ```
 
-You can still install from GitHub when you want the current repository source instead of the latest npm release:
-
-```bash
-pi install https://github.com/luxus/pi-hindsight
-```
-
-Package name: `@luxusai/pi-hindsight`.
+The original npm package, `@luxusai/pi-hindsight`, is deprecated and doesn't receive this fork's updates.
 
 For local checkout installs, see [Development](#development).
 
@@ -61,6 +52,8 @@ See [memory behavior](https://luxus.github.io/pi-hindsight/concepts/memory-behav
 
 ## Documentation
 
+The [upstream documentation site](https://luxus.github.io/pi-hindsight/) covers setup and memory behavior, but it doesn't track changes in this fork.
+
 - [Start](https://luxus.github.io/pi-hindsight/start/) — install and first setup
 - [Concepts](https://luxus.github.io/pi-hindsight/concepts/) — memory model, banks, queue, imports, safety
 - [Guides](https://luxus.github.io/pi-hindsight/guides/) — task workflows for setup, diagnostics, imports, recovery, and [domain-bank upgrades](https://luxus.github.io/pi-hindsight/guides/upgrading-to-domain-banks/)
@@ -88,7 +81,7 @@ Install a local checkout into Pi when you need to test package loading from your
 pi install /path/to/pi-hindsight
 ```
 
-For maintainer details, see [Development setup](https://luxus.github.io/pi-hindsight/development/development/) and [Release process](https://luxus.github.io/pi-hindsight/development/release/).
+For this fork's contribution workflow, see [Contributing](https://github.com/eyevanovich/pi-hindsight/blob/main/CONTRIBUTING.md).
 
 ## Prior art
 
