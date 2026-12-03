@@ -2,26 +2,12 @@
 title: "Installation"
 ---
 
-Pi Hindsight is published as an npm Pi package.
+## Install from GitHub
 
-## Install from npm
-
-```bash
-pi install npm:@luxusai/pi-hindsight
-```
-
-Use a version when you want a pinned install:
+The fork's npm package, `@eyevanovich/pi-hindsight`, isn't published yet. Install from GitHub:
 
 ```bash
-pi install npm:@luxusai/pi-hindsight@0.3.0
-```
-
-## Install from GitHub source
-
-Use GitHub source only when you intentionally want the repository state instead of the latest npm release:
-
-```bash
-pi install https://github.com/luxus/pi-hindsight
+pi install https://github.com/eyevanovich/pi-hindsight
 ```
 
 Local checkout installs are for contributors and test builds. See [Development](/pi-hindsight/development/development/).

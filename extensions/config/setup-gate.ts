@@ -38,8 +38,8 @@ export function requiresExplicitCodingBankId(config: ResolvedConfig): boolean {
   return config.scope.mode === "domain-tagged" && config.banks.project.enabled;
 }
 
-const DOCS_BASE_URL = "https://luxus.github.io/pi-hindsight";
-const CHANGELOG_URL = "https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md";
+const DOCS_BASE_URL = "https://eyevanovich.github.io/pi-hindsight";
+const CHANGELOG_URL = "https://github.com/eyevanovich/pi-hindsight/blob/main/CHANGELOG.md";
 
 /**
  * Startup / status hint when automatic memory is blocked by the setup gate.

@@ -188,7 +188,7 @@ Use `append` for live ongoing sessions and incremental logs. Use `replace` for d
 
 Tags control scope and filtering.
 
-Examples: `user:luxus`, `repo:pi-hindsight`, `session:abc123`, `source:pi`, `harness:pi`.
+Examples: `user:eyevanovich`, `repo:pi-hindsight`, `session:abc123`, `source:pi`, `harness:pi`.
 
 **Purpose:** recall the right memories and avoid cross-scope leakage.
 
@@ -210,7 +210,7 @@ Gives temporal context.
 
 Observation scopes tell Hindsight how to group evidence when creating observations.
 
-Examples: `["harness:pi"]`, `["repo:pi-hindsight"]`, `["user:luxus"]`.
+Examples: `["harness:pi"]`, `["repo:pi-hindsight"]`, `["user:eyevanovich"]`.
 
 **Purpose:** keep consolidated knowledge in the right scope.
 

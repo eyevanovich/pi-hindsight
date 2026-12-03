@@ -19,7 +19,7 @@ const theme = {
 
 const receipt = {
   createdAt: "2026-05-02T00:00:00.000Z",
-  bankId: "global-luxus",
+  bankId: "global-eyevanovich",
   documentId: "pi-explicit:session123:abcdef1234567890",
   queueJobId: "job-1",
   updateMode: "replace" as const,
@@ -31,7 +31,7 @@ const receipt = {
 describe("setup TUI receipt facts", () => {
   it("shows recent exact retain document IDs without raw content", () => {
     expect(buildRetainReceiptStatusFacts([receipt])).toEqual([
-      ["Recent retain", "global-luxus pi-explicit:abcdef1234567890"],
+      ["Recent retain", "global-eyevanovich pi-explicit:abcdef1234567890"],
     ]);
   });
 
@@ -56,7 +56,9 @@ describe("setup TUI receipt facts", () => {
     );
 
     const rendered = component.render(100).join("\n");
-    expect(rendered).toContain("Docs: https://luxus.github.io/pi-hindsight/concepts/memory-banks/");
+    expect(rendered).toContain(
+      "Docs: https://eyevanovich.github.io/pi-hindsight/concepts/memory-banks/",
+    );
     expect(rendered).toContain("Allows cross-project recall");
     // Footer is width-truncated; assert the full hub help string and visible prefix.
     expect(HUB_ACTION_HELP).toContain("f flush");

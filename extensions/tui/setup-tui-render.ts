@@ -20,7 +20,7 @@ import {
 } from "./setup-tui-types.js";
 
 const MIN_BODY_LINES = 30;
-const DOCS_BASE_URL = "https://luxus.github.io/pi-hindsight";
+const DOCS_BASE_URL = "https://eyevanovich.github.io/pi-hindsight";
 
 const TAB_DOCS: Record<string, string> = {
   Status: `${DOCS_BASE_URL}/guides/use-hindsight-status/`,

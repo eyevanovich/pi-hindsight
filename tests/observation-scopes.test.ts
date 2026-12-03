@@ -7,7 +7,7 @@ import {
 const identity = {
   cwd: "/repo/project",
   repoKey: "abc123",
-  projectId: "github-com-luxus-demo",
+  projectId: "github-com-example-demo",
   sessionId: "session-1",
   projectBankId: "pi-project-abc123",
 };
@@ -26,7 +26,7 @@ describe("observation scopes", () => {
       ),
     ).toEqual([
       ["harness:pi"],
-      ["project:github-com-luxus-demo"],
+      ["project:github-com-example-demo"],
       ["repo:abc123"],
       [
         "bank:pi-project-abc123",

@@ -489,7 +489,7 @@ describe("extension hooks", () => {
     mkdirSync(join(cwd, ".pi"));
     writeFileSync(
       join(cwd, ".pi", "hindsight.json"),
-      JSON.stringify({ banks: { global: { enabled: true, bankId: "global-luxus" } } }),
+      JSON.stringify({ banks: { global: { enabled: true, bankId: "global-eyevanovich" } } }),
     );
     const tools: Record<string, any> = {};
     const pi = {
@@ -516,11 +516,11 @@ describe("extension hooks", () => {
     );
 
     expect(mocked.client.retain).toHaveBeenCalledWith(
-      "global-luxus",
+      "global-eyevanovich",
       "Kai prefers terse replies",
       expect.objectContaining({ documentId: expect.stringMatching(/^pi-explicit:/) }),
     );
-    expect(result.details).toMatchObject({ bankId: "global-luxus" });
+    expect(result.details).toMatchObject({ bankId: "global-eyevanovich" });
   });
 
   it("registers only the slim memory tool surface", async () => {

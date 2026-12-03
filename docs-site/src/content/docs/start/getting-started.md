@@ -2,20 +2,14 @@
 title: "Getting started"
 ---
 
-Pi Hindsight gives Pi durable memory through Hindsight. For normal use, install the published package, run `/hindsight`, choose a memory profile, and let the TUI guide setup.
+Pi Hindsight gives Pi durable memory through Hindsight. After installing, run `/hindsight`, choose a memory profile, and follow the setup prompts.
 
 ## 1. Install
 
-Install the npm package:
+Install the maintained fork from GitHub:
 
 ```bash
-pi install npm:@luxusai/pi-hindsight
-```
-
-If you need unreleased source from GitHub:
-
-```bash
-pi install https://github.com/luxus/pi-hindsight
+pi install https://github.com/eyevanovich/pi-hindsight
 ```
 
 Local checkout installs are for contributors; see [Development](/pi-hindsight/development/development/).

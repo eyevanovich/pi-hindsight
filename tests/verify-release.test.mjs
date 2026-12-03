@@ -30,7 +30,7 @@ describe("verify-release", () => {
   it("accepts release-please linked changelog version heading", async () => {
     const cwd = await repo(
       "1.2.3",
-      "## [1.2.3](https://github.com/luxus/pi-hindsight/compare/pi-hindsight-v1.2.2...pi-hindsight-v1.2.3) (2026-01-01)\n",
+      "## [1.2.3](https://github.com/eyevanovich/pi-hindsight/compare/v1.2.2...v1.2.3) (2026-01-01)\n",
     );
     await expect(execFileAsync("node", [script], { cwd, env: testEnv })).resolves.toMatchObject({
       stdout: expect.stringContaining('"version":"1.2.3"'),
@@ -84,7 +84,7 @@ describe("verify-release", () => {
     const release = await readFile(releaseWorkflow, "utf8");
     const releasePlease = await readFile(releasePleaseWorkflow, "utf8");
 
-    expect(config.packages["."]["package-name"]).toBe("@luxusai/pi-hindsight");
+    expect(config.packages["."]["package-name"]).toBe("@eyevanovich/pi-hindsight");
     expect(config.packages["."]["include-component-in-tag"]).toBe(false);
     expect(releasePlease).toContain("actions: write");
     expect(releasePlease).toContain("steps.release.outputs.release_created == 'true'");

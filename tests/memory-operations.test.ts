@@ -229,7 +229,7 @@ describe("memory operations", () => {
     const calls: Array<{ method: string; bank: string }> = [];
     const config = {
       ...DEFAULT_CONFIG,
-      banks: { ...DEFAULT_CONFIG.banks, user: { enabled: true, bankId: "global-luxus" } },
+      banks: { ...DEFAULT_CONFIG.banks, user: { enabled: true, bankId: "global-eyevanovich" } },
       retain: { ...DEFAULT_CONFIG.retain, async: false },
     };
     const operations = createMemoryOperations({
@@ -262,8 +262,8 @@ describe("memory operations", () => {
 
     expect(calls).toEqual(
       expect.arrayContaining([
-        { method: "recall", bank: "global-luxus" },
-        { method: "retain", bank: "global-luxus" },
+        { method: "recall", bank: "global-eyevanovich" },
+        { method: "retain", bank: "global-eyevanovich" },
         { method: "reflect", bank: "project-bank" },
       ]),
     );
@@ -353,12 +353,12 @@ describe("memory operations", () => {
 
   it("applies a user-targeted bank template to the configured user bank", async () => {
     const importBankTemplate = vi.fn(async () => ({
-      bank_id: "global-luxus",
+      bank_id: "global-eyevanovich",
       config_applied: true,
     }));
     const config = {
       ...DEFAULT_CONFIG,
-      banks: { ...DEFAULT_CONFIG.banks, user: { enabled: true, bankId: "global-luxus" } },
+      banks: { ...DEFAULT_CONFIG.banks, user: { enabled: true, bankId: "global-eyevanovich" } },
     };
     const operations = createMemoryOperations({
       getClient: () => ({ ...client(), importBankTemplate }),
@@ -368,10 +368,10 @@ describe("memory operations", () => {
 
     const result = await operations.applyBankTemplate({ templateId: "pi-user-preferences" });
 
-    expect(result.bankId).toBe("global-luxus");
+    expect(result.bankId).toBe("global-eyevanovich");
     expect(result.dryRun).toBe(true);
     expect(importBankTemplate).toHaveBeenCalledWith(
-      "global-luxus",
+      "global-eyevanovich",
       expect.objectContaining({ version: "1" }),
       { dryRun: true },
     );
@@ -406,14 +406,18 @@ describe("memory operations", () => {
 
   it("keeps a customized user mission instead of overwriting it with the template default", async () => {
     const importBankTemplate = vi.fn(async () => ({
-      bank_id: "global-luxus",
+      bank_id: "global-eyevanovich",
       config_applied: true,
     }));
     const config = {
       ...DEFAULT_CONFIG,
       banks: {
         ...DEFAULT_CONFIG.banks,
-        user: { enabled: true, bankId: "global-luxus", reflectMission: "Custom reflect mission" },
+        user: {
+          enabled: true,
+          bankId: "global-eyevanovich",
+          reflectMission: "Custom reflect mission",
+        },
       },
     };
     const operations = createMemoryOperations({

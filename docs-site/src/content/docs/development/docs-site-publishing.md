@@ -2,9 +2,9 @@
 title: "Docs site publishing"
 ---
 
-Pi Hindsight publishes the Astro/Starlight documentation site to GitHub Pages from GitHub Actions.
+The fork builds its Astro/Starlight documentation site in GitHub Actions and deploys it to GitHub Pages.
 
-Published URL: <https://luxus.github.io/pi-hindsight/>
+Deployment URL: <https://eyevanovich.github.io/pi-hindsight/>
 
 ## Local preview
 
@@ -28,7 +28,7 @@ npm run docs:check
 The site is configured for the repository project path in `astro.config.mjs`:
 
 ```js
-site: "https://luxus.github.io/pi-hindsight",
+site: "https://eyevanovich.github.io",
 base: "/pi-hindsight",
 ```
 

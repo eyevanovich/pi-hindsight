@@ -52,7 +52,7 @@ Avoid combining architecture changes, product behavior, and release automation i
 
 ## Work tracking
 
-GitHub Issues are the project task ledger for backlog items, current work, blockers, decisions, and follow-ups. Use the `gh` CLI from this repository to create, read, comment on, label, assign, and close issues.
+Track backlog items, current work, blockers, decisions, and follow-ups in the [maintained fork's GitHub Issues](https://github.com/eyevanovich/pi-hindsight/issues). When using `gh`, pass `--repo eyevanovich/pi-hindsight` to target the fork instead of the archived upstream.
 
 Do not rely on local scratch files, private harness TODOs, chat-only plans, or hidden task lists as the source of truth for project work. If a change needs tracking, create or update a GitHub issue before continuing. If a report or review produces useful work, move the accepted items into GitHub issues and remove or archive the scratch report once the issues carry the actionable content.
 
@@ -87,7 +87,7 @@ Agents must not push directly to `main`, tag releases, publish packages, or merg
 
 Before implementation starts, link the change to a GitHub issue. Keep each branch and PR to one focused vertical slice. Do not bundle drive-by refactors, formatting sweeps, or unrelated cleanup unless the issue explicitly asks for them. If the user asks for work without an issue, create or identify the issue first unless the change is trivial and purely conversational.
 
-Use Conventional Commits for final commit subjects because release automation, changelog generation, and release notes consume them as source of truth. Issue #195 tracks release-automation alignment, so commit subjects and PR release-impact notes must stay useful for generated changelogs. Keep commits small and logical: one reviewed behavior/docs/workflow change per commit unless splitting would create noise. Clean up noisy WIP commits before review when the workflow allows it. Never bypass Git hooks or checks with `--no-verify` or equivalent flags.
+Use Conventional Commits for final commit subjects because release automation, changelog generation, and release notes consume them as source of truth. Keep commit subjects and PR release-impact notes useful for generated changelogs. Keep commits small and logical: one reviewed behavior/docs/workflow change per commit unless splitting would create noise. Clean up noisy WIP commits before review when the workflow allows it. Never bypass Git hooks or checks with `--no-verify` or equivalent flags.
 
 Every PR must complete the repository PR template. The PR body gate is intentionally machine-checkable for linked issue, focused scope, verification, exactly one release-impact choice, risk and rollback/revert path, follow-ups, and agent checklist. The `Memory invariants`, `Guidance sync`, and `Notes` sections remain human-review-only guardrails today; reviewers and agents must still complete them when they apply, but `scripts/check-pr-body.mjs` does not enforce their checkboxes or content. If a check was skipped, the PR must say why. If follow-up work remains, link a GitHub issue. Do not leave placeholder PR text such as `TODO`, `TBD`, or naked template bullets.
 

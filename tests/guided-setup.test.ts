@@ -27,7 +27,7 @@ const configuredGlobal = {
   ...DEFAULT_CONFIG,
   banks: {
     ...DEFAULT_CONFIG.banks,
-    user: { ...DEFAULT_CONFIG.banks.user, bankId: "global-luxus" },
+    user: { ...DEFAULT_CONFIG.banks.user, bankId: "global-eyevanovich" },
   },
 };
 
@@ -102,7 +102,7 @@ describe("guided setup", () => {
       buildGuidedSetupPatch({
         profile: "project-user",
         projectBankId: "project-bank",
-        globalBankId: "global-luxus",
+        globalBankId: "global-eyevanovich",
         config: DEFAULT_CONFIG,
       }),
     ).toEqual({
@@ -116,7 +116,7 @@ describe("guided setup", () => {
       buildGuidedSetupPatch({
         profile: "user-only",
         projectBankId: "ignored-project",
-        globalBankId: "global-luxus",
+        globalBankId: "global-eyevanovich",
         config: DEFAULT_CONFIG,
       }),
     ).toEqual({
@@ -167,22 +167,22 @@ describe("guided setup", () => {
       buildGuidedSetupGlobalPatch({
         profile: "project-user",
         projectBankId: "pi-coding",
-        globalBankId: "global-luxus",
+        globalBankId: "global-eyevanovich",
         config: DEFAULT_CONFIG,
       }),
     ).toEqual({
       scope: "global",
       enableGlobalBank: true,
-      globalBankId: "global-luxus",
+      globalBankId: "global-eyevanovich",
       projectBankId: "pi-coding",
     });
     expect(
       buildGuidedSetupGlobalPatch({
         profile: "user-only",
-        globalBankId: "global-luxus",
+        globalBankId: "global-eyevanovich",
         config: DEFAULT_CONFIG,
       }),
-    ).toEqual({ scope: "global", enableGlobalBank: true, globalBankId: "global-luxus" });
+    ).toEqual({ scope: "global", enableGlobalBank: true, globalBankId: "global-eyevanovich" });
     expect(
       buildGuidedSetupGlobalPatch({
         profile: "recall-only",
@@ -563,7 +563,7 @@ describe("guided setup", () => {
     ).toEqual({
       scope: "global",
       enableGlobalBank: true,
-      globalBankId: "global-luxus",
+      globalBankId: "global-eyevanovich",
       projectBankId: "project-bank",
     });
   });

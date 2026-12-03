@@ -4,7 +4,9 @@ title: "Release"
 
 Release automation uses [`release-please`](https://github.com/googleapis/release-please) to turn Conventional Commits on `main` into a release PR. The release PR updates `package.json`, `package-lock.json`, `.release-please-manifest.json`, and `CHANGELOG.md`.
 
-After the release PR merges, release-please creates the tag and GitHub release. The release-please config intentionally disables component tag prefixes so generated tags stay in the `vX.Y.Z` namespace used by the release workflow, rather than `pi-hindsight-vX.Y.Z`. Release Please then dispatches the trusted `Release` workflow at the immutable release tag; that workflow always verifies the release, and publishes `@luxusai/pi-hindsight` through npm trusted publishing with GitHub OIDC only when dispatched with `publish=true`. The workflow does not use `NPM_TOKEN`.
+After the release PR merges, release-please creates the tag and GitHub release. The release-please config intentionally disables component tag prefixes so generated tags stay in the `vX.Y.Z` namespace used by the release workflow, rather than `pi-hindsight-vX.Y.Z`. Release Please then dispatches the trusted `Release` workflow at the immutable release tag; that workflow always verifies the release, and publishes `@eyevanovich/pi-hindsight` through npm trusted publishing with GitHub OIDC only when dispatched with `publish=true`. The workflow doesn't use `NPM_TOKEN`.
+
+Before the first workflow publish, confirm the new package is available under your npm scope and configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `eyevanovich/pi-hindsight` and `release.yml`.
 
 The `publish` value release-please dispatches with is currently held at `false` in `.github/workflows/release-please.yml` (see the comment on the dispatch step), so merging a release PR creates the tag/GitHub release and runs verification without publishing. A maintainer publishes explicitly with `gh workflow run release.yml --ref vX.Y.Z -f publish=true` once ready. Flip the dispatch step back to `publish=true` to resume automatic publish-on-merge for future releases.
 
