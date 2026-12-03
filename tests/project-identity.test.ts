@@ -56,20 +56,20 @@ function git(args: string[], cwd: string): void {
 
 describe("stable project identity", () => {
   it("normalizes git remotes into stable project ids", () => {
-    expect(normalizeGitRemoteToProjectId("git@github.com:luxus/finalform.git")).toBe(
-      "github-com-luxus-finalform",
+    expect(normalizeGitRemoteToProjectId("git@github.com:example/finalform.git")).toBe(
+      "github-com-example-finalform",
     );
-    expect(normalizeGitRemoteToProjectId("https://github.com/luxus/finalform.git")).toBe(
-      "github-com-luxus-finalform",
+    expect(normalizeGitRemoteToProjectId("https://github.com/example/finalform.git")).toBe(
+      "github-com-example-finalform",
     );
-    expect(normalizeGitRemoteToProjectId("https://github.com/luxus/finalform")).toBe(
-      "github-com-luxus-finalform",
+    expect(normalizeGitRemoteToProjectId("https://github.com/example/finalform")).toBe(
+      "github-com-example-finalform",
     );
     expect(
       normalizeGitRemoteToProjectId(
-        "https://x-access-token:ghs_example@github.com/luxus/finalform.git",
+        "https://x-access-token:ghs_example@github.com/example/finalform.git",
       ),
-    ).toBe("github-com-luxus-finalform");
+    ).toBe("github-com-example-finalform");
   });
 
   it("prefers an explicit pin over remote and basename", () => {
@@ -90,14 +90,14 @@ describe("stable project identity", () => {
     const repo = join(parent, "my-app");
     mkdirSync(repo);
     git(["init"], repo);
-    git(["remote", "add", "origin", "git@github.com:luxus/my-app.git"], repo);
+    git(["remote", "add", "origin", "git@github.com:example/my-app.git"], repo);
     const identity = withoutLocalGitEnv(() => resolveProjectIdentity(repo, config()));
     expect(identity.basis).toBe("remote");
-    expect(identity.projectId).toBe("github-com-luxus-my-app");
+    expect(identity.projectId).toBe("github-com-example-my-app");
     const tags = withoutLocalGitEnv(() => recallScopeTags(repo, config()));
     expect(tags).toEqual(
       expect.arrayContaining([
-        "project:github-com-luxus-my-app",
+        "project:github-com-example-my-app",
         expect.stringMatching(/^repo:my-app-/),
       ]),
     );
@@ -118,7 +118,7 @@ describe("stable project identity", () => {
     const repo = join(parent, "named-folder");
     mkdirSync(repo);
     git(["init"], repo);
-    git(["remote", "add", "origin", "git@github.com:luxus/other.git"], repo);
+    git(["remote", "add", "origin", "git@github.com:example/other.git"], repo);
     const identity = withoutLocalGitEnv(() =>
       resolveProjectIdentity(repo, config({ scope: { projectIdStrategy: "basename" } })),
     );

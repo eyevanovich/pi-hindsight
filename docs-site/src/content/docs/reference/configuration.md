@@ -28,9 +28,9 @@ export HINDSIGHT_API_KEY_REF=HINDSIGHT_API_TOKEN
 
 export PI_HINDSIGHT_ENABLED=true
 export PI_HINDSIGHT_PROJECT_BANK_ID=pi-project-my-repo
-export PI_HINDSIGHT_USER_BANK_ID=user-luxus
+export PI_HINDSIGHT_USER_BANK_ID=user-eyevanovich
 # Legacy fallback still works during migration:
-# export PI_HINDSIGHT_GLOBAL_BANK_ID=global-luxus
+# export PI_HINDSIGHT_GLOBAL_BANK_ID=global-eyevanovich
 # Optional automatic-recall quality floors (local drop before inject):
 # export PI_HINDSIGHT_MIN_RERANKER=0.2
 # export PI_HINDSIGHT_MIN_SEMANTIC=0.65
@@ -103,7 +103,7 @@ Bank missions are intentionally absent from this JSON example. Hindsight bank co
     },
     "user": {
       "enabled": false,
-      "bankId": "user-luxus"
+      "bankId": "user-eyevanovich"
     }
   },
   "recall": {

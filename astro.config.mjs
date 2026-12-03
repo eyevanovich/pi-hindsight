@@ -4,7 +4,7 @@ import starlight from "@astrojs/starlight";
 import starlightLLMButton from "starlight-llm-button";
 
 export default defineConfig({
-  site: "https://luxus.github.io/pi-hindsight",
+  site: "https://eyevanovich.github.io",
   base: "/pi-hindsight",
   srcDir: "./docs-site/src",
   outDir: "./docs-site/dist",
@@ -32,7 +32,9 @@ export default defineConfig({
             "Use this Pi Hindsight documentation page as source context. Preserve technical terms and cite page headings when useful.\n\n",
         }),
       ],
-      social: [{ icon: "github", label: "GitHub", href: "https://github.com/luxus/pi-hindsight" }],
+      social: [
+        { icon: "github", label: "GitHub", href: "https://github.com/eyevanovich/pi-hindsight" },
+      ],
       sidebar: [
         {
           label: "Start",

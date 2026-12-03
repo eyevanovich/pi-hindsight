@@ -2,7 +2,7 @@
 
 Pi Hindsight’s default bank topology changed under ADR-005: most repos share a **coding bank** and isolate with stable `project:<id>` tags, instead of one path-hash bank per folder. This guide is for people upgrading an existing install (or anyone who sees **Setup: required** after an update).
 
-Published docs: <https://luxus.github.io/pi-hindsight/guides/upgrading-to-domain-banks/>
+Docs site: <https://eyevanovich.github.io/pi-hindsight/guides/upgrading-to-domain-banks/>
 
 ## What changed
 
@@ -53,7 +53,7 @@ Path-derived bank ids remain valid. Pin `banks.project.bankId` if you want a fix
 
 ### 4. Freeze on a previous package version
 
-Pin the previous published release of `@luxusai/pi-hindsight` and read the [changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md). Prefer paths 1–3 when you can.
+Pin the previous release of `@luxusai/pi-hindsight` (the archived upstream package) and read the [upstream changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md). Prefer paths 1–3 when you can.
 
 ## Setup gate
 
@@ -65,4 +65,4 @@ Pin the previous published release of `@luxusai/pi-hindsight` and read the [chan
 - [Project identity](project-identity.md)
 - [Getting started](getting-started.md)
 - [ADR-005](adr/005-domain-banks-and-agent-first-surface.md)
-- [Changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md)
+- [Upstream changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md)

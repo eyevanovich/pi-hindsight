@@ -23,7 +23,7 @@ Install the maintained fork from GitHub:
 pi install https://github.com/eyevanovich/pi-hindsight
 ```
 
-The original npm package, `@luxusai/pi-hindsight`, is deprecated and doesn't receive this fork's updates.
+The fork's npm package, `@eyevanovich/pi-hindsight`, isn't published yet. The original package, `@luxusai/pi-hindsight`, is deprecated and doesn't receive this fork's updates.
 
 For local checkout installs, see [Development](#development).
 
@@ -38,7 +38,7 @@ For local checkout installs, see [Development](#development).
 4. Choose the narrowest memory profile that fits the repo: **Project + User**, **Project Only**, **User Only**, or **Recall Only**.
 5. Start coding. Recall happens before provider calls; retain happens after completed agent runs when the selected profile allows automatic retain.
 
-See the [getting started guide](https://luxus.github.io/pi-hindsight/start/getting-started/) for setup details. Upgrading from older path-bank installs: [Upgrading to domain banks](https://luxus.github.io/pi-hindsight/guides/upgrading-to-domain-banks/).
+See the [getting started guide](https://eyevanovich.github.io/pi-hindsight/start/getting-started/) for setup details. Upgrading from older path-bank installs: [Upgrading to domain banks](https://eyevanovich.github.io/pi-hindsight/guides/upgrading-to-domain-banks/).
 
 ## Safety defaults
 
@@ -48,17 +48,17 @@ See the [getting started guide](https://luxus.github.io/pi-hindsight/start/getti
 - Automatic retain redacts common secrets before writing memory.
 - Exact document deletion requires exact bank ID, exact document ID, and `confirm: true`.
 
-See [memory behavior](https://luxus.github.io/pi-hindsight/concepts/memory-behavior/) and [session memory modes](https://luxus.github.io/pi-hindsight/concepts/session-memory-modes/) for details.
+See [memory behavior](https://eyevanovich.github.io/pi-hindsight/concepts/memory-behavior/) and [session memory modes](https://eyevanovich.github.io/pi-hindsight/concepts/session-memory-modes/) for details.
 
 ## Documentation
 
-The [upstream documentation site](https://luxus.github.io/pi-hindsight/) covers setup and memory behavior, but it doesn't track changes in this fork.
+The fork's [docs site](https://eyevanovich.github.io/pi-hindsight/) will be available after the first GitHub Pages deployment. Until then, browse the [docs source](https://github.com/eyevanovich/pi-hindsight/tree/main/docs-site/src/content/docs).
 
-- [Start](https://luxus.github.io/pi-hindsight/start/) — install and first setup
-- [Concepts](https://luxus.github.io/pi-hindsight/concepts/) — memory model, banks, queue, imports, safety
-- [Guides](https://luxus.github.io/pi-hindsight/guides/) — task workflows for setup, diagnostics, imports, recovery, and [domain-bank upgrades](https://luxus.github.io/pi-hindsight/guides/upgrading-to-domain-banks/)
-- [Reference](https://luxus.github.io/pi-hindsight/reference/) — tools, commands, config, hooks, generated surface
-- [Development](https://luxus.github.io/pi-hindsight/development/) — contributor setup, checks, release, docs workflow
+- [Start](https://eyevanovich.github.io/pi-hindsight/start/) — install and first setup
+- [Concepts](https://eyevanovich.github.io/pi-hindsight/concepts/) — memory model, banks, queue, imports, safety
+- [Guides](https://eyevanovich.github.io/pi-hindsight/guides/) — task workflows for setup, diagnostics, imports, recovery, and [domain-bank upgrades](https://eyevanovich.github.io/pi-hindsight/guides/upgrading-to-domain-banks/)
+- [Reference](https://eyevanovich.github.io/pi-hindsight/reference/) — tools, commands, config, hooks, generated surface
+- [Development](https://eyevanovich.github.io/pi-hindsight/development/) — contributor setup, checks, release, docs workflow
 
 ## Development
 

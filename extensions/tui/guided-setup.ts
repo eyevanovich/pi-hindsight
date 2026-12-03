@@ -300,7 +300,7 @@ export function importChoicesForSetup(args: {
   return choices;
 }
 
-const DOCS_BASE_URL = "https://luxus.github.io/pi-hindsight";
+const DOCS_BASE_URL = "https://eyevanovich.github.io/pi-hindsight";
 
 function setupDocsHint(topic: string, path: string): string {
   return `${topic} docs: ${DOCS_BASE_URL}${path}`;

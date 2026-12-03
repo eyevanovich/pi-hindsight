@@ -179,13 +179,13 @@ describe("config editing model", () => {
       ...DEFAULT_CONFIG,
       banks: {
         ...DEFAULT_CONFIG.banks,
-        user: { ...DEFAULT_CONFIG.banks.user, bankId: "global-luxus" },
+        user: { ...DEFAULT_CONFIG.banks.user, bankId: "global-eyevanovich" },
       },
     };
     expect(patchForConfigEditingField("memoryProfile", "project+global", configuredGlobal)).toEqual(
       {
         memoryProfile: "project+global",
-        globalBankId: "global-luxus",
+        globalBankId: "global-eyevanovich",
       },
     );
     expect(patchForConfigEditingField("recallMaxTokens", "1234", DEFAULT_CONFIG)).toEqual({
@@ -271,7 +271,7 @@ describe("config editing model", () => {
             project: { ...DEFAULT_CONFIG.banks.project, retainMission: "Project retain mission" },
             user: {
               enabled: true,
-              bankId: "global-luxus",
+              bankId: "global-eyevanovich",
               retainMission: "Global retain mission",
             },
           },

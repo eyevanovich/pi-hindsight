@@ -171,23 +171,23 @@ describe("bank templates", () => {
       template,
       {},
       {
-        projectId: "github-com-luxus-pi-hindsight",
+        projectId: "github-com-eyevanovich-pi-hindsight",
       },
     );
     const ids = manifest.mental_models?.map((model) => model.id) ?? [];
     expect(ids).toContain("coding-assistant-operating-preferences");
-    expect(ids).toContain("project-architecture-and-seams--github-com-luxus-pi-hindsight");
-    expect(ids).toContain("project-conventions--github-com-luxus-pi-hindsight");
-    expect(ids).toContain("project-decisions--github-com-luxus-pi-hindsight");
+    expect(ids).toContain("project-architecture-and-seams--github-com-eyevanovich-pi-hindsight");
+    expect(ids).toContain("project-conventions--github-com-eyevanovich-pi-hindsight");
+    expect(ids).toContain("project-decisions--github-com-eyevanovich-pi-hindsight");
     const global = manifest.mental_models?.find(
       (model) => model.id === "coding-assistant-operating-preferences",
     );
     expect(global?.tags).toEqual(["source:pi"]);
     const project = manifest.mental_models?.find(
-      (model) => model.id === "project-decisions--github-com-luxus-pi-hindsight",
+      (model) => model.id === "project-decisions--github-com-eyevanovich-pi-hindsight",
     );
     expect(project?.tags).toEqual(
-      expect.arrayContaining(["source:pi", "project:github-com-luxus-pi-hindsight"]),
+      expect.arrayContaining(["source:pi", "project:github-com-eyevanovich-pi-hindsight"]),
     );
   });
 
@@ -195,13 +195,13 @@ describe("bank templates", () => {
     const ids = expectedStarterMentalModelIds({
       target: "project",
       agentUse: "coding",
-      projectId: "github-com-luxus-pi-hindsight",
+      projectId: "github-com-eyevanovich-pi-hindsight",
     });
     expect(ids).toEqual([
       "coding-assistant-operating-preferences",
-      "project-architecture-and-seams--github-com-luxus-pi-hindsight",
-      "project-conventions--github-com-luxus-pi-hindsight",
-      "project-decisions--github-com-luxus-pi-hindsight",
+      "project-architecture-and-seams--github-com-eyevanovich-pi-hindsight",
+      "project-conventions--github-com-eyevanovich-pi-hindsight",
+      "project-decisions--github-com-eyevanovich-pi-hindsight",
     ]);
   });
 

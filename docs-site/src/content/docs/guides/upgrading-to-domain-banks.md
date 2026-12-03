@@ -58,7 +58,7 @@ Path-derived bank ids remain valid. Pin `banks.project.bankId` if you want a fix
 
 ### 4. Freeze on a previous package version
 
-If you must not change topology yet, pin the previous published release of `@luxusai/pi-hindsight` and read the [changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md). Prefer path 1–3 when you can; pin is for temporary freezes, not the long-term product path.
+If you must not change topology yet, pin the previous release of `@luxusai/pi-hindsight` (the archived upstream package) and read the [upstream changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md). Prefer path 1–3 when you can; pin is for temporary freezes, not the long-term product path.
 
 ## Setup gate (why auto memory paused)
 
@@ -83,4 +83,4 @@ Status shows **Setup: required** and startup can warn with this guide’s URL wh
 - [Getting started](/pi-hindsight/start/getting-started/) — first setup and profiles
 - [Memory profiles](/pi-hindsight/start/memory-profiles/)
 - [ADR-005: Domain banks and agent-first surface](/pi-hindsight/architecture/adr/005-domain-banks-and-agent-first-surface/)
-- [Changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md)
+- [Upstream changelog](https://github.com/luxus/pi-hindsight/blob/main/CHANGELOG.md)

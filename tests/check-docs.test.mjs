@@ -173,7 +173,7 @@ describe("docs quality check", () => {
     const paths = fixture();
     writeFileSync(
       paths.readmePath,
-      "# Fixture\n\n[Start](docs/start/getting-started.md?view=full#top)\n[Section](#section)\n[Site](https://luxus.github.io/pi-hindsight/start/getting-started/)\n",
+      "# Fixture\n\n[Start](docs/start/getting-started.md?view=full#top)\n[Section](#section)\n[Site](https://eyevanovich.github.io/pi-hindsight/start/getting-started/)\n",
     );
 
     expect(runCheck(paths)).toContain("Documentation quality checks passed");

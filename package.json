@@ -1,5 +1,5 @@
 {
-  "name": "@luxusai/pi-hindsight",
+  "name": "@eyevanovich/pi-hindsight",
   "version": "0.13.0",
   "description": "Pi extension for durable Hindsight-backed long-term memory.",
   "keywords": [
@@ -8,14 +8,14 @@
     "pi",
     "pi-package"
   ],
-  "homepage": "https://luxus.github.io/pi-hindsight/",
+  "homepage": "https://github.com/eyevanovich/pi-hindsight#readme",
   "bugs": {
-    "url": "https://github.com/luxus/pi-hindsight/issues"
+    "url": "https://github.com/eyevanovich/pi-hindsight/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luxus/pi-hindsight.git"
+    "url": "git+https://github.com/eyevanovich/pi-hindsight.git"
   },
   "files": [
     "extensions",

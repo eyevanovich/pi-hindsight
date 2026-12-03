@@ -41,7 +41,7 @@ describe("setup server probe", () => {
       }),
     ).toContain("reachable");
     expect(formatServerProbeDocs()).toContain(
-      "https://luxus.github.io/pi-hindsight/start/setup-tui/",
+      "https://eyevanovich.github.io/pi-hindsight/start/setup-tui/",
     );
     expect(formatServerProbeDocs()).toContain("ui.hindsight.vectorize.io/signup");
     expect(

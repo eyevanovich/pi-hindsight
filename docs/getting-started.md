@@ -1,19 +1,13 @@
 # Getting started
 
-Pi Hindsight gives Pi durable memory through Hindsight. For normal use, install the published package, run `/hindsight`, choose a memory profile, and let the TUI guide setup.
+Pi Hindsight gives Pi durable memory through Hindsight. After installing, run `/hindsight`, choose a memory profile, and follow the setup prompts.
 
 ## 1. Install
 
-Install the npm package:
+Install the maintained fork from GitHub:
 
 ```bash
-pi install npm:@luxusai/pi-hindsight
-```
-
-If you need unreleased source from GitHub:
-
-```bash
-pi install https://github.com/luxus/pi-hindsight
+pi install https://github.com/eyevanovich/pi-hindsight
 ```
 
 Local checkout installs are for contributors; see the development docs.
@@ -63,7 +57,7 @@ Starter mental models can be applied from setup/templates. Ongoing mental-model 
 - **Life only**: personal bank only; no coding bank.
 - **Recall only**: inject memory, do not auto-save this session.
 
-See [Memory profiles](https://luxus.github.io/pi-hindsight/start/memory-profiles/) and [Memory banks](https://luxus.github.io/pi-hindsight/concepts/memory-banks/).
+See [Memory profiles](https://eyevanovich.github.io/pi-hindsight/start/memory-profiles/) and [Memory banks](https://eyevanovich.github.io/pi-hindsight/concepts/memory-banks/).
 
 ## 5. Check status
 
@@ -78,7 +72,7 @@ After setup, `/hindsight` should show:
 
 If automatic recall injects irrelevant noise, see [Recall quality](memory-behavior.md#recall-quality) for always-on filters and optional score floors (off by default).
 
-To share the same banks with other AI tools over MCP (per-bank endpoints, `source:` tags), see the docs-site guide [MCP multi-client bank wiring](https://luxus.github.io/pi-hindsight/guides/mcp-multi-client/).
+To share the same banks with other AI tools over MCP (per-bank endpoints, `source:` tags), see the docs-site guide [MCP multi-client bank wiring](https://eyevanovich.github.io/pi-hindsight/guides/mcp-multi-client/).
 
 ## 6. Import old sessions only when useful
 

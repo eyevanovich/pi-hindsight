@@ -6,7 +6,7 @@ import type { HindsightLikeClient, ResolvedConfig } from "../types.js";
 import { apiKeyEnvName } from "../config/config-editing-registry.js";
 
 export const LOCAL_DEFAULT_BASE_URL = "http://localhost:8888";
-const DOCS_BASE_URL = "https://luxus.github.io/pi-hindsight";
+const DOCS_BASE_URL = "https://eyevanovich.github.io/pi-hindsight";
 const CLOUD_SIGNUP_URL = "https://ui.hindsight.vectorize.io/signup";
 const INSTALL_URL = "https://hindsight.vectorize.io/developer/installation";
 

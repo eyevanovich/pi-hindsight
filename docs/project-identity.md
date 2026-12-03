@@ -12,11 +12,11 @@ Upgrading from older path-bank installs: see [Upgrading to domain banks](upgradi
 
 Examples:
 
-| Source                               | Tag                                  |
-| ------------------------------------ | ------------------------------------ |
-| pin `finalform`                      | `project:finalform`                  |
-| `git@github.com:luxus/finalform.git` | `project:github-com-luxus-finalform` |
-| folder `finalform` (no remote)       | `project:finalform`                  |
+| Source                                 | Tag                                    |
+| -------------------------------------- | -------------------------------------- |
+| pin `finalform`                        | `project:finalform`                    |
+| `git@github.com:example/finalform.git` | `project:github-com-example-finalform` |
+| folder `finalform` (no remote)         | `project:finalform`                    |
 
 ## Dual-tag window
 
