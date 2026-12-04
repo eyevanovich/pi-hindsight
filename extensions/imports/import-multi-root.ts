@@ -1,12 +1,14 @@
 import type { HindsightLikeClient, ResolvedConfig } from "../types.js";
 import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { existsSync, realpathSync } from "node:fs";
-import { lstat, open, readdir, realpath } from "node:fs/promises";
+import { existsSync, realpath } from "node:fs";
+import { lstat, open, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { promisify } from "node:util";
 import { redactError, redactSecrets } from "../utils/sanitize.js";
 import { resolveBankExistence } from "../banks/bank-operations.js";
 import { resolveOperationBank } from "../banks/bank-selection.js";
+import { canonicalImportPath } from "./import-plan.js";
 import {
   importProjectSessions as defaultImportProjectSessions,
   type ImportOperationDeps,
@@ -131,6 +133,7 @@ interface PendingSessionHeader extends MultiRootSessionHeader {
 
 const SESSION_HEADER_READ_CHUNK_BYTES = 4096;
 const SESSION_HEADER_MAX_BYTES = 64 * 1024;
+const realpathNative = promisify(realpath.native);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -138,15 +141,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 async function canonicalPath(path: string): Promise<string> {
   try {
-    return await realpath(path);
-  } catch {
-    return resolve(path);
-  }
-}
-
-function canonicalPathSync(path: string): string {
-  try {
-    return realpathSync(path);
+    return await realpathNative(path);
   } catch {
     return resolve(path);
   }
@@ -263,7 +258,7 @@ function classifySourceCwd(
   const reasons: string[] = [];
   if (!existsSync(cwd)) reasons.push("cwd-missing");
   const normalized = cwd.replaceAll("\\", "/");
-  const tmpRoot = resolve(tmpdir()).replaceAll("\\", "/");
+  const tmpRoot = canonicalImportPath(tmpdir()).replaceAll("\\", "/");
   if (
     normalized === tmpRoot ||
     normalized.startsWith(`${tmpRoot}/`) ||
@@ -287,7 +282,7 @@ export function buildMultiRootProjectImportPlan(args: {
   const mappingByCwd = new Map<string, string[]>();
   const discoveredCwds = new Set(args.discovery.groups.map((group) => group.cwd));
   for (const mapping of args.mappings ?? []) {
-    const cwd = canonicalPathSync(mapping.cwd);
+    const cwd = canonicalImportPath(mapping.cwd);
     if (!discoveredCwds.has(cwd))
       throw new Error(
         `Submitted import mapping cwd ${redactSecrets(cwd)} does not match a discovered source group.`,
