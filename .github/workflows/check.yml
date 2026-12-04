@@ -46,8 +46,6 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
           FULL_INPUT: ${{ inputs.full || 'true' }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login || '' }}
-          PR_TITLE: ${{ github.event.pull_request.title || '' }}
         run: |
           set -euo pipefail
 
@@ -58,10 +56,6 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$FULL_INPUT" = "false" ]; then
             :
           elif [ "$EVENT_NAME" != "pull_request" ]; then
-            coverage=true
-            full_matrix=true
-            package_check=true
-          elif [ "$PR_AUTHOR" = "github-actions[bot]" ] && [[ "$PR_TITLE" == chore*": release"* ]]; then
             coverage=true
             full_matrix=true
             package_check=true
@@ -78,12 +72,12 @@ jobs:
             while IFS= read -r path; do
               [ -z "$path" ] && continue
               case "$path" in
-                extensions/*|tests/*|scripts/*|package.json|package-lock.json|tsconfig.json|vitest.config.ts|.release-please-config.json|.release-please-manifest.json)
+                extensions/*|tests/*|scripts/*|package.json|package-lock.json|tsconfig.json|vitest.config.ts)
                   coverage=true
                   ;;
               esac
               case "$path" in
-                package.json|package-lock.json|scripts/verify-release.mjs|scripts/install-smoke.mjs|.release-please-config.json|.release-please-manifest.json|.github/workflows/release.yml|.github/workflows/release-please.yml)
+                package.json|package-lock.json|scripts/prepare-release.mjs|scripts/verify-release.mjs|scripts/install-smoke.mjs|.github/workflows/release.yml|.github/workflows/publish.yml)
                   package_check=true
                   ;;
               esac
@@ -107,8 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     if: >-
       github.event_name == 'pull_request' &&
-      github.event.pull_request.user.login != 'dependabot[bot]' &&
-      !(github.event.pull_request.user.login == 'github-actions[bot]' && startsWith(github.event.pull_request.title, 'chore') && contains(github.event.pull_request.title, ': release'))
+      github.event.pull_request.user.login != 'dependabot[bot]'
     steps:
       - uses: actions/checkout@v7
 

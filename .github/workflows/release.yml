@@ -1,85 +1,88 @@
-name: Release
+name: Create release
 
 on:
-  schedule:
-    - cron: "23 4 * * *"
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish to npm after verification
-        required: false
-        default: "false"
-        type: choice
-        options:
-          - "false"
-          - "true"
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
+
+concurrency:
+  group: create-release
+  cancel-in-progress: false
 
 jobs:
-  verify:
-    name: verify (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: npm
-          registry-url: "https://registry.npmjs.org"
-
-      - name: Install dependencies
-        run: npm ci --engine-strict
-
-      - name: Run checks
-        run: npm run check
-
-      - name: Run coverage gate
-        run: npm run check:coverage
-
-      - name: Run TypeScript compiler fallback
-        run: npm run typecheck:tsc
-
-      - name: Verify registry signatures
-        if: matrix.os == 'ubuntu-latest'
-        run: npm run audit:signatures
-
-      - name: Verify release metadata and package install
-        if: matrix.os == 'ubuntu-latest'
-        run: npm run pack:verify
-
-  publish:
+  release:
     runs-on: ubuntu-latest
-    needs: verify
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == 'true' }}
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: read
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Require the default branch
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != branch || "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]]; then
+            echo "Run this workflow from $DEFAULT_BRANCH." >&2
+            exit 1
+          fi
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
-          cache: npm
-          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
 
-      - name: Install dependencies
-        run: npm ci --engine-strict
+      - run: npm ci --engine-strict
 
-      - name: Publish package
+      - name: Prepare release
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/prepare-release.mjs "$RUNNER_TEMP/pi-hindsight-release-notes.md"
+
+      - name: Verify prepared release
         run: |
-          set -euo pipefail
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version already exists on npm; skipping publish."
-            exit 0
-          fi
-          npm publish --provenance --access public
+          npm run check:ci
+          npm run typecheck:tsc
+          npm run audit:signatures
+          npm run pack:verify
+
+      - name: Create release App token
+        id: release-app
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit and tag release
+        env:
+          GH_TOKEN: ${{ steps.release-app.outputs.token }}
+          APP_SLUG: ${{ steps.release-app.outputs.app-slug }}
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+        run: |
+          bot="${APP_SLUG}[bot]"
+          bot_id=$(gh api "/users/$bot" --jq .id)
+          git config user.name "$bot"
+          git config user.email "$bot_id+$bot@users.noreply.github.com"
+          git add package.json package-lock.json CHANGELOG.md extensions/version.ts
+          git commit -m "chore: release $RELEASE_TAG"
+          git tag -a "$RELEASE_TAG" -m "$RELEASE_TAG"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --atomic origin \
+            "HEAD:refs/heads/$DEFAULT_BRANCH" "refs/tags/$RELEASE_TAG"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+        run: gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/pi-hindsight-release-notes.md"
+
+      - name: Dispatch verification without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.prepare.outputs.tag }}
+        run: gh workflow run publish.yml --ref "$RELEASE_TAG" -f publish=false

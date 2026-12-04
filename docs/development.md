@@ -149,7 +149,7 @@ A change is done only when:
 
 ## Changelog and releases
 
-`CHANGELOG.md` is generated from Conventional Commits. The normal release path is release-please: it opens a release PR that updates version metadata and the changelog, then creates the tag and GitHub release after merge.
+The **Create release** workflow uses Conventional Commit titles from merged PRs to update `CHANGELOG.md` and version metadata before creating the tag and GitHub Release. The separate publisher requires explicit approval to publish to npm.
 
 Local fallback:
 

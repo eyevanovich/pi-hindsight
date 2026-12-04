@@ -37,7 +37,7 @@ npm run audit:signatures
 
 ## Release checks
 
-Before merging a release PR or manually publishing a release, confirm:
+Before publishing a release, confirm:
 
 ```bash
 npm run check
