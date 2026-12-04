@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.14.1] - 2026-12-04
+
+- Fixed historical session imports when Windows uses short and long names for the same directory. (#7)
+
 ## [0.14.0] - 2026-12-04
 
 - Add a manual release workflow that versions the package from merged PR titles and pushes the release commit and tag together. (#5)
