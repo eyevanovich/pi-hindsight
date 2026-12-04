@@ -1,6 +1,7 @@
 import type { ImportMode, ImportQualityProfile, ResolvedConfig, UpdateMode } from "../types.js";
 import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, resolve } from "node:path";
+import { realpathSync } from "node:fs";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { stableSessionId } from "../utils/session.js";
 import {
@@ -368,9 +369,19 @@ export interface ImportPlan {
   importConfig: ResolvedConfig;
 }
 
-function sameCwd(left: string | undefined, right: string | undefined): boolean {
+export function canonicalImportPath(path: string): string {
+  try {
+    return realpathSync.native(path);
+  } catch {
+    return resolve(path);
+  }
+}
+
+export function sameCwd(left: string | undefined, right: string | undefined): boolean {
   if (!left || !right) return false;
-  return resolve(left) === resolve(right);
+  return (
+    resolve(left) === resolve(right) || canonicalImportPath(left) === canonicalImportPath(right)
+  );
 }
 
 export function buildImportPlan(args: {

@@ -1,5 +1,5 @@
 import type { HindsightLikeClient, ResolvedConfig } from "../types.js";
-import { basename, dirname, extname, join, resolve } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import {
   buildImportPlan,
   createImportCheckpoint,
@@ -10,6 +10,7 @@ import {
   type ImportPlan,
   readImportCheckpointSafe,
   readImportManifestSafe,
+  sameCwd,
   upsertImportManifestEntries,
   writeImportCheckpoint,
 } from "./import-plan.js";
@@ -622,11 +623,6 @@ export type ImportProgressEvent = {
 
 export type ImportProgressReporter = (event: ImportProgressEvent) => void;
 
-function sameProjectCwd(sessionCwd: string | undefined, cwd: string): boolean {
-  if (!sessionCwd) return false;
-  return resolve(sessionCwd) === resolve(cwd);
-}
-
 async function isFile(path: string): Promise<boolean> {
   try {
     return (await stat(path)).isFile();
@@ -658,7 +654,7 @@ export async function discoverProjectSessionFiles(args: {
     scanned += 1;
     try {
       const parsed = parseImportSessionJsonl(await readFile(candidate, "utf8"));
-      if (sameProjectCwd(parsed.cwd, args.cwd)) sessionFiles.push(candidate);
+      if (sameCwd(parsed.cwd, args.cwd)) sessionFiles.push(candidate);
     } catch {
       // Ignore unrelated or malformed JSONL files during project-scoped discovery.
     }
