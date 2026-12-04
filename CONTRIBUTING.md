@@ -87,7 +87,7 @@ Agents must not push directly to `main`, tag releases, publish packages, or merg
 
 Before implementation starts, link the change to a GitHub issue. Keep each branch and PR to one focused vertical slice. Do not bundle drive-by refactors, formatting sweeps, or unrelated cleanup unless the issue explicitly asks for them. If the user asks for work without an issue, create or identify the issue first unless the change is trivial and purely conversational.
 
-Use Conventional Commits for final commit subjects because release automation, changelog generation, and release notes consume them as source of truth. Keep commit subjects and PR release-impact notes useful for generated changelogs. Keep commits small and logical: one reviewed behavior/docs/workflow change per commit unless splitting would create noise. Clean up noisy WIP commits before review when the workflow allows it. Never bypass Git hooks or checks with `--no-verify` or equivalent flags.
+Use Conventional Commits for final commit subjects and PR titles. The maintainer-triggered release workflow uses merged PR titles to choose the version bump and `## What Changed` bullets when present to write changelog entries. Keep commits small and logical: one reviewed behavior/docs/workflow change per commit unless splitting would create noise. Clean up noisy WIP commits before review when the workflow allows it. Never bypass Git hooks or checks with `--no-verify` or equivalent flags.
 
 Every PR must complete the repository PR template. The PR body gate is intentionally machine-checkable for linked issue, focused scope, verification, exactly one release-impact choice, risk and rollback/revert path, follow-ups, and agent checklist. The `Memory invariants`, `Guidance sync`, and `Notes` sections remain human-review-only guardrails today; reviewers and agents must still complete them when they apply, but `scripts/check-pr-body.mjs` does not enforce their checkboxes or content. If a check was skipped, the PR must say why. If follow-up work remains, link a GitHub issue. Do not leave placeholder PR text such as `TODO`, `TBD`, or naked template bullets.
 
@@ -128,7 +128,7 @@ npm run check:coverage
 npm run typecheck:tsc
 ```
 
-GitHub PR CI is tiered. Low-impact docs/TUI changes run the fast Ubuntu check by default. Source, tests, critical paths, and `ci:coverage` run coverage and the TypeScript compiler fallback. Memory-path changes run live smoke when configured. The full Ubuntu/macOS/Windows matrix is reserved for release PRs/release verification, manual workflow dispatch, non-PR events, or PRs explicitly labeled `ci:full`. Package/release changes and `ci:package` also run package verification.
+GitHub PR CI is tiered. Low-impact docs/TUI changes run the fast Ubuntu check by default. Source, tests, critical paths, and `ci:coverage` run coverage and the TypeScript compiler fallback. Memory-path changes run live smoke when configured. The full Ubuntu/macOS/Windows matrix is reserved for release verification, manual workflow dispatch, non-PR events, or PRs explicitly labeled `ci:full`. Package/release changes and `ci:package` also run package verification.
 
 For release-path or packaging changes, also run:
 

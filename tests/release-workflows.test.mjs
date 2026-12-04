@@ -1,28 +1,35 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-describe(".github/workflows/release-please.yml", () => {
-  it("delegates npm publishing to the trusted Release workflow", () => {
-    const content = readFileSync(".github/workflows/release-please.yml", "utf8");
-    expect(content).toContain("actions: write");
-    expect(content).toContain("Dispatch trusted release workflow");
-    expect(content).toContain("RELEASE_TAG: ${{ steps.release.outputs.tag_name }}");
-    expect(content).toContain('test -n "${RELEASE_TAG}"');
-    expect(content).toMatch(
-      /gh workflow run release\.yml --ref "\$\{RELEASE_TAG\}" -f publish=(true|false)\b/,
-    );
-    expect(content).not.toContain("npm publish --provenance --access public");
-  });
-});
+const release = readFileSync(".github/workflows/release.yml", "utf8");
+const publish = readFileSync(".github/workflows/publish.yml", "utf8");
 
-describe(".github/workflows/release.yml", () => {
-  it("skips npm publish when the package version already exists", () => {
-    const content = readFileSync(".github/workflows/release.yml", "utf8");
-    expect(content).toContain(
-      "github.event_name == 'workflow_dispatch' && inputs.publish == 'true'",
+describe("release workflows", () => {
+  it("only prepares a release on manual dispatch and uses a scoped App for the atomic push", () => {
+    expect(release).toContain("on:\n  workflow_dispatch:\n");
+    expect(release).toContain('GITHUB_REF_NAME" != "$DEFAULT_BRANCH"');
+    expect(release).toContain("permission-contents: write");
+    expect(release).toContain("push --atomic");
+    expect(release).toContain('gh release create "$RELEASE_TAG" --verify-tag');
+    expect(release).toContain('gh workflow run publish.yml --ref "$RELEASE_TAG" -f publish=false');
+    expect(release).not.toMatch(/id-token: write|npm publish|pull-requests: write/);
+  });
+
+  it("verifies an existing tag across the release matrix before opt-in OIDC publication", () => {
+    expect(publish).toContain("os: [ubuntu-latest, macos-latest, windows-latest]");
+    expect(publish).toContain("default: false");
+    expect(publish).toContain("needs: verify");
+    expect(publish).toContain(
+      "github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' && inputs.publish",
     );
-    expect(content).toContain('npm view "$name@$version" version');
-    expect(content).toContain("already exists on npm; skipping publish");
-    expect(content).toContain("npm publish --provenance --access public");
+    expect(publish).toContain('gh release view "$GITHUB_REF_NAME"');
+    expect(publish).toContain("npm run pack:verify");
+    expect(publish).toContain('npm view "$name@$version" version');
+    const [verification, publisher] = publish.split("\n  publish:\n");
+    expect(verification).toContain("npm ci --engine-strict");
+    expect(verification).not.toContain("id-token: write");
+    expect(publisher).toContain("id-token: write");
+    expect(publisher).not.toContain("npm ci");
+    expect(publisher).toContain("npm publish --ignore-scripts --provenance --access public");
   });
 });

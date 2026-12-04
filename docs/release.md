@@ -1,16 +1,18 @@
 # Release
 
-Release automation uses [`release-please`](https://github.com/googleapis/release-please) to turn Conventional Commits on `main` into a release PR. The release PR updates `package.json`, `package-lock.json`, `.release-please-manifest.json`, and `CHANGELOG.md`.
+A maintainer starts each release by running **Create release** on `main`. The workflow reads Conventional Commit titles from merged PRs and doesn't open a release PR. Direct commits and non-Conventional PR titles don't count.
 
-After the release PR merges, release-please creates the tag and GitHub release. The release-please config intentionally disables component tag prefixes so generated tags stay in the `vX.Y.Z` namespace used by the release workflow, rather than `pi-hindsight-vX.Y.Z`. Release Please then dispatches the trusted `Release` workflow at the immutable release tag; that workflow always verifies the release, and publishes `@eyevanovich/pi-hindsight` through npm trusted publishing with GitHub OIDC only when dispatched with `publish=true`. The workflow doesn't use `NPM_TOKEN`.
+A `fix:` PR bumps the patch version, `feat:` bumps the minor version, and a `!` or `BREAKING CHANGE:` marker bumps the major version, even before 1.0. Put reviewed changelog bullets under `## What Changed` in a PR body. Otherwise, the workflow uses the PR title.
 
-Before the first workflow publish, confirm the new package is available under your npm scope and configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `eyevanovich/pi-hindsight` and `release.yml`.
+## One-time GitHub setup
 
-The `publish` value release-please dispatches with is currently held at `false` in `.github/workflows/release-please.yml` (see the comment on the dispatch step), so merging a release PR creates the tag/GitHub release and runs verification without publishing. A maintainer publishes explicitly with `gh workflow run release.yml --ref vX.Y.Z -f publish=true` once ready. Flip the dispatch step back to `publish=true` to resume automatic publish-on-merge for future releases.
+Create a dedicated GitHub App with **Contents: Read and write** and install it only on `eyevanovich/pi-hindsight`. Add its client ID as the Actions variable `RELEASE_APP_CLIENT_ID` and its private key as the Actions secret `RELEASE_APP_PRIVATE_KEY`. Keep the repository setting that allows Actions to create and approve PRs turned off.
+
+If a branch ruleset requires PRs, allow the App to bypass only that requirement. Keep tag, deletion, and non-fast-forward protections separate. If a tag rule restricts creation of release tags, allow the App to create the matching `vX.Y.Z` tags without giving it permission to move or delete them.
 
 ## Release checks
 
-Before merging a release PR or manually publishing a release, run or confirm:
+Before publishing a release, run or confirm:
 
 ```bash
 npm run check
@@ -34,23 +36,14 @@ npm run smoke:hindsight
 npm run check:release
 ```
 
-## Release PR flow
+## Create a release
 
-1. Merge feature and fix PRs into `main` with Conventional Commit subjects.
-2. The `Release Please` workflow opens or updates a release PR.
-3. Review the release PR changelog, version bump, and manifest update.
-4. For user-visible topology or setup-gate changes (domain banks, dual-tag, bankId requirements), add a short **Migration** note on the release PR / GitHub Release body linking [Upgrading to domain banks](https://eyevanovich.github.io/pi-hindsight/guides/upgrading-to-domain-banks/) and the dual-tag section of [project identity](https://eyevanovich.github.io/pi-hindsight/concepts/project-identity/). Do not hand-edit generated `CHANGELOG.md` entries as source of truth; put narrative migration guidance in the guide and the release body.
-5. Confirm release/package verification passes. Use the `ci:package` or `ci:full` labels if additional gates are needed.
-6. Merge the release PR.
-7. Release-please creates the `v*.*.*` tag and GitHub release.
-8. Release Please dispatches the trusted `Release` workflow at the release tag. It verifies the tagged release commit, and publishes to npm through trusted publishing only if the dispatch's `publish` input is `true` (currently held at `false`; see above).
-9. If publish was held, a maintainer runs `gh workflow run release.yml --ref vX.Y.Z -f publish=true` to publish once ready.
+1. Merge a releasable PR into `main` and dispatch **Create release** on `main`.
+2. The workflow prepares the version and changelog, checks the package, and atomically pushes the App's release commit and `vX.Y.Z` tag. It then creates the GitHub Release and starts the cross-platform verification without publishing to npm.
 
-Manual `Release Please` workflow dispatch can refresh the release PR if needed.
+The first release starts after the fork handoff (`1fa589c`). Later releases start after the latest fork tag. The workflow updates `package.json`, `package-lock.json`, `extensions/version.ts`, and `CHANGELOG.md` together.
 
-## Local changelog fallback
-
-`npm run changelog` and the `version` script remain available for local inspection or emergency manual releases. They are not the normal source of truth once release-please is active. Do not hand-edit generated release entries as the source of truth.
+If the atomic push succeeds but GitHub Release creation fails, create the missing GitHub Release for that **existing tag**, using its changelog section. Don't rerun **Create release** to recover a missing GitHub Release or a failed npm publish; retry verification or publication against the same tag.
 
 ## Live smoke
 
@@ -119,6 +112,16 @@ Optional secret and variables:
 
 An unconfigured workflow skip is not release proof for memory-path changes. Capability-gated smoke steps are evidence only for the server capabilities that actually ran; skipped advanced steps must be called out in PR verification notes.
 
-## Manual publish
+## Publish to npm
 
-Manual workflow dispatch of the `Release` workflow can verify only, or publish when `publish=true`. While automatic publish is held (see above), this manual dispatch is the normal way to publish after a release-please merge, not just a fallback. It is also available if the normal release-please tag flow is blocked and a maintainer explicitly approves a manual release.
+For the first release, confirm the upstream license notice and inspect the tarball from the verified tag. Publish that tarball once with your npm account and 2FA to create the public `@eyevanovich/pi-hindsight` package. Track first-release checks in [issue #2](https://github.com/eyevanovich/pi-hindsight/issues/2).
+
+Then, in [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/), set the GitHub owner to `eyevanovich`, repository to `pi-hindsight`, and workflow filename to `publish.yml`. Allow `npm publish`. No npm token is needed in GitHub.
+
+To publish a later release, dispatch **Verify and publish package** on the existing tag with publishing enabled:
+
+```bash
+gh workflow run publish.yml --ref vX.Y.Z -f publish=true
+```
+
+The workflow checks that the tag matches the package version and has a published GitHub Release. Without `publish=true`, it only verifies.
