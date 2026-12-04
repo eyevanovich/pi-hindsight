@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.14.0] - 2026-12-04
+
+- Add a manual release workflow that versions the package from merged PR titles and pushes the release commit and tag together. (#5)
+- Require an existing GitHub Release, package verification, and explicit opt-in before npm publishing. (#5)
+- Include the MIT license text in the npm package. (#6)
+
 ## [0.13.0](https://github.com/luxus/pi-hindsight/compare/v0.12.0...v0.13.0) (2026-09-16)
 
 
