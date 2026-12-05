@@ -6,10 +6,12 @@ Pi Hindsight gives Pi durable memory through Hindsight. After installing, run `/
 
 ## 1. Install
 
-Install the maintained fork from GitHub:
+If you already installed from GitHub or used the original npm package, follow the [installation guide](/pi-hindsight/start/installation/).
+
+Install the maintained fork from npm:
 
 ```bash
-pi install https://github.com/eyevanovich/pi-hindsight
+pi install npm:@eyevanovich/pi-hindsight
 ```
 
 Local checkout installs are for contributors; see [Development](/pi-hindsight/development/development/).
