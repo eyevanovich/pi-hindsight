@@ -17,13 +17,18 @@ Pi Hindsight recalls relevant project memory before model calls, retains structu
 
 ## Install
 
-Install the maintained fork from GitHub:
+If you're switching to npm, remove your previous install first so Pi doesn't load both copies:
+
+- Original npm package: `pi remove npm:@luxusai/pi-hindsight`
+- GitHub install of this fork: `pi remove https://github.com/eyevanovich/pi-hindsight`
+
+Install the maintained fork from npm:
 
 ```bash
-pi install https://github.com/eyevanovich/pi-hindsight
+pi install npm:@eyevanovich/pi-hindsight
 ```
 
-The fork's npm package, `@eyevanovich/pi-hindsight`, isn't published yet. The original package, `@luxusai/pi-hindsight`, is deprecated and doesn't receive this fork's updates.
+To install from GitHub instead, run `pi install https://github.com/eyevanovich/pi-hindsight`.
 
 For local checkout installs, see [Development](#development).
 

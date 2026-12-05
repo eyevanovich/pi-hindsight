@@ -2,13 +2,18 @@
 title: "Installation"
 ---
 
-## Install from GitHub
+## Install from npm
 
-The fork's npm package, `@eyevanovich/pi-hindsight`, isn't published yet. Install from GitHub:
+If you're switching to npm, remove your previous install first so Pi doesn't load both copies:
+
+- Original npm package: `pi remove npm:@luxusai/pi-hindsight`
+- GitHub install of this fork: `pi remove https://github.com/eyevanovich/pi-hindsight`
 
 ```bash
-pi install https://github.com/eyevanovich/pi-hindsight
+pi install npm:@eyevanovich/pi-hindsight
 ```
+
+To install from GitHub instead, run `pi install https://github.com/eyevanovich/pi-hindsight`.
 
 Local checkout installs are for contributors and test builds. See [Development](/pi-hindsight/development/development/).
 
