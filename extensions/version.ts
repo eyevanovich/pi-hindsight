@@ -1,4 +1,4 @@
-export const PI_HINDSIGHT_VERSION = "0.14.1";
+export const PI_HINDSIGHT_VERSION = "0.14.2";
 export const PI_HINDSIGHT_USER_AGENT = `pi-hindsight/${PI_HINDSIGHT_VERSION}`;
 
 export const PI_HINDSIGHT_SUPPORTED_NODE = ">=20";

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.14.2] - 2026-12-05
+
+- Updated installation instructions for the published npm package, including how to switch from GitHub or the original npm package without loading both versions. (#8)
+
 ## [0.14.1] - 2026-12-04
 
 - Fixed historical session imports when Windows uses short and long names for the same directory. (#7)
