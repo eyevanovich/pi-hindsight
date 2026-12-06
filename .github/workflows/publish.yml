@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the selected GitHub release tag after verification
+        description: Publish after verification (uncheck to verify only)
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read

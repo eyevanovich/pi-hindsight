@@ -15,9 +15,9 @@ describe("release workflows", () => {
     expect(release).not.toMatch(/id-token: write|npm publish|pull-requests: write/);
   });
 
-  it("verifies an existing tag across the release matrix before opt-in OIDC publication", () => {
+  it("publishes manual runs by default after verifying an existing release tag", () => {
     expect(publish).toContain("os: [ubuntu-latest, macos-latest, windows-latest]");
-    expect(publish).toContain("default: false");
+    expect(publish).toContain("type: boolean\n        default: true");
     expect(publish).toContain("needs: verify");
     expect(publish).toContain(
       "github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' && inputs.publish",
