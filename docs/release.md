@@ -118,10 +118,12 @@ For the first release, confirm the upstream license notice and inspect the tarba
 
 Then, in [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/), set the GitHub owner to `eyevanovich`, repository to `pi-hindsight`, and workflow filename to `publish.yml`. Allow `npm publish`. No npm token is needed in GitHub.
 
-To publish a later release, dispatch **Verify and publish package** on the existing tag with publishing enabled:
+To publish a later release, dispatch **Verify and publish package** on the existing release tag:
 
 ```bash
-gh workflow run publish.yml --ref vX.Y.Z -f publish=true
+gh workflow run publish.yml --ref vX.Y.Z
 ```
 
-The workflow checks that the tag matches the package version and has a published GitHub Release. Without `publish=true`, it only verifies.
+Manual runs publish by default after verifying the tag, its GitHub Release, and the package. Pass `-f publish=false` to verify without publishing. **Create release** and scheduled runs still only verify.
+
+For older tags that don't include this default, pass `-f publish=true` to publish explicitly.
