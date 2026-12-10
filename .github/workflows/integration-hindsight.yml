@@ -4,8 +4,6 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, labeled, unlabeled]
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
 
 concurrency:
