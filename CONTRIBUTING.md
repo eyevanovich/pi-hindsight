@@ -144,7 +144,7 @@ Preferred proof is a configured smoke test:
 npm run smoke:hindsight
 ```
 
-The GitHub `Hindsight Integration` workflow runs automatically for memory-path changes, `memory-path`/`ci:live-smoke` labels, nightly schedule, and manual dispatch. It still skips cleanly unless `HINDSIGHT_INTEGRATION_ENABLED=true` is configured. For memory-path PRs, do not treat an unconfigured skip as proof; either run the smoke test locally with credentials, confirm a configured workflow pass, or document why live proof is unavailable and what lower-level checks cover the risk.
+The GitHub `Hindsight Integration` workflow runs automatically for memory-path changes, `memory-path`/`ci:live-smoke` labels, and manual dispatch. It still skips cleanly unless `HINDSIGHT_INTEGRATION_ENABLED=true` is configured. For memory-path PRs, do not treat an unconfigured skip as proof; either run the smoke test locally with credentials, confirm a configured workflow pass, or document why live proof is unavailable and what lower-level checks cover the risk.
 
 ## Commit messages
 

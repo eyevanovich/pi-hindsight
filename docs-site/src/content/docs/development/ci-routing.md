@@ -24,7 +24,7 @@ Package/release changes and `ci:package` run package verification.
 
 ## Live smoke
 
-The Hindsight Integration workflow runs for memory-path changes, the `memory-path`/`ci:live-smoke` labels, nightly schedule, and manual dispatch. It only performs live smoke when configured with Hindsight credentials. An unconfigured skip is not proof for memory-path changes.
+The Hindsight Integration workflow runs for memory-path changes, the `memory-path`/`ci:live-smoke` labels, and manual dispatch. It only performs live smoke when configured with Hindsight credentials. An unconfigured skip is not proof for memory-path changes.
 
 ## PR checklist gate
 

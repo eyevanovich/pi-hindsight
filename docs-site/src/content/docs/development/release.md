@@ -95,7 +95,7 @@ Successful temp banks are cleaned up. Failure artifacts are kept for debugging. 
 
 ## GitHub live integration
 
-The `Hindsight Integration` workflow runs on PRs, nightly schedule, and manual dispatch. It runs live smoke only when enabled.
+The `Hindsight Integration` workflow runs on PRs and manual dispatch. It runs live smoke only when enabled.
 
 Required repository variable:
 
@@ -126,6 +126,6 @@ To publish a later release, dispatch **Verify and publish package** on the exist
 gh workflow run publish.yml --ref vX.Y.Z
 ```
 
-Manual runs publish by default after verifying the tag, its GitHub Release, and the package. Pass `-f publish=false` to verify without publishing. **Create release** and scheduled runs still only verify.
+Manual runs publish by default after verifying the tag, its GitHub Release, and the package. Pass `-f publish=false` to verify without publishing. **Create release** still dispatches verification without publishing.
 
 For older tags that don't include this default, pass `-f publish=true` to publish explicitly.
